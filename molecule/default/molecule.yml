@@ -1,23 +1,11 @@
+---
 dependency:
   name: galaxy
-  # options:
-  #   requirements-file: requirements.yml
+  options:
+    requirements-file: requirements.yml
 driver:
-  name: docker # docker, ssh
-
+  name: default
 platforms:
-  # - name: nginx-molecule
-  #   ansible_connection: ssh
-  #   ansible_user: root
-  #   ansible_host: 142.93.23.152
-  #   ansible_port: 22
-  #   ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
-  #   ansible_ssh_private_key_file: ~/.ssh/mac_id_rsa_2np
-  #   groups:
-  #     - molecule
-  #   image: piousbox/ubuntu-sshd:0.0.0 ## not used, but presence is required
-
-  ## from chatgpt:
   - name: nginx-test
     image: geerlingguy/docker-ubuntu2204-ansible:latest
     pre_build_image: true
@@ -26,18 +14,9 @@ platforms:
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
     cgroupns_mode: host
-
 provisioner:
   name: ansible
-  inventory:
-    host_vars:
-      nginx-test:
-        ansible_user: root
-        container_name: molecule-container-1
-      # do-ubuntu24-2:
-      #   ansible_connection: ssh
-      #   ansible_host: 142.93.23.152
-      #   ansible_port: 22
-      #   ansible_user: root
-      #   ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
-      #   ansible_ssh_private_key_file: ~/.ssh/mac_id_rsa_2np
+  env:
+    ANSIBLE_PIPELINING: "true"
+verifier:
+  name: ansible

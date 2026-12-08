@@ -1,0 +1,17 @@
+
+---
+- name: Verify proxy_vsite
+  hosts: all
+  become: true
+
+  tasks:
+
+    - name: Check enabled site symlink
+      ansible.builtin.stat:
+        path: /etc/nginx/sites-enabled/tasty-12
+      register: site_link
+
+    - name: Assert expected files exist
+      ansible.builtin.assert:
+        that:
+          - site_link.stat.islnk

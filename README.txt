@@ -8,6 +8,7 @@ The nginx_ansible_role.
   molecule create
   molecule converge
   molecule test
-  # molecule test -r nginx ## role name
+
+  # cd $ansible_root ; molecule test -r nginx ## role name
 
 

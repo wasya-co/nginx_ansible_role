@@ -11,41 +11,6 @@
           molecule:
             hosts: {}
   tasks:
-    - name: Resolve Docker API endpoint
-      ansible.builtin.shell: |
-        set -eu
-        if [ -n "${DOCKER_HOST:-}" ]; then
-          printf '%s\n' "$DOCKER_HOST"
-          exit 0
-        fi
-        for sock in \
-          "${HOME}/.docker/run/docker.sock" \
-          "${HOME}/.docker/desktop/docker.sock" \
-          /var/run/docker.sock
-        do
-          if [ -S "$sock" ]; then
-            printf 'unix://%s\n' "$sock"
-            exit 0
-          fi
-        done
-        host="$(docker context inspect --format '{% raw %}{{.Endpoints.docker.Host}}{% endraw %}')"
-        case "$host" in
-          http+docker://*)
-            printf 'unix://%s\n' "${HOME}/.docker/run/docker.sock"
-            ;;
-          *)
-            printf '%s\n' "$host"
-            ;;
-        esac
-      args:
-        executable: /bin/sh
-      register: resolved_docker_host
-      changed_when: false
-
-    - name: Set molecule_docker_host
-      ansible.builtin.set_fact:
-        molecule_docker_host: "{{ resolved_docker_host.stdout | trim }}"
-
     - name: Create molecule container
       ansible.builtin.shell: |
         set -eu
@@ -111,7 +76,6 @@
                 hosts:
                   "{{ item.name }}":
                     ansible_connection: community.docker.docker
-                    ansible_docker_host: "{{ molecule_docker_host }}"
                     ansible_user: root
       ansible.builtin.set_fact:
         molecule_inventory: >

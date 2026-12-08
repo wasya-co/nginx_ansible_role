@@ -1,15 +1,9 @@
 ---
-- name: a-name
-  hosts: all
+- name: Converge
+  hosts: molecule
+  gather_facts: true
   tasks:
-    - include_role:
-        name: roles/nginx
+    - name: Include nginx common_setup
+      ansible.builtin.include_role:
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"
         tasks_from: common_setup
-
-    ## trash:
-    # - include_role:
-    #     name: roles/wasyaco
-    #     tasks_from: common_config
-    # - include_role:
-    #     name: roles/docker
-    #     tasks_from: main

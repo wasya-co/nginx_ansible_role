@@ -18,5 +18,6 @@ provisioner:
   name: ansible
   env:
     ANSIBLE_PIPELINING: "true"
+    ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/.."
 verifier:
   name: ansible

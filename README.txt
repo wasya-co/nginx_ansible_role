@@ -8,7 +8,7 @@ The nginx_ansible_role.
   molecule create
   molecule converge
   molecule test
-  molecule test -s proxy_vsite
+  molecule test -s proxy_vsite ## s means scenario
 
   # cd $ansible_root ; molecule test -r nginx ## role name
 

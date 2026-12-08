@@ -27,6 +27,7 @@
   # notify: restart nginx
 
 - name: certbot
+  when: certbot_enabled | default(true) | bool
   ansible.builtin.shell:
     cmd: certbot run -d {{ domain }} --nginx -n --expand --agree-tos --email poxlovi@gmail.com
 

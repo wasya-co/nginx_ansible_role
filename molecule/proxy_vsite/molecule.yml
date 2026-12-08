@@ -2,11 +2,11 @@
 dependency:
   name: galaxy
   options:
-    requirements-file: requirements.yml
+    requirements-file: ../default/requirements.yml
 driver:
   name: default
 platforms:
-  - name: nginx-test
+  - name: nginx-proxy-vsite
     image: geerlingguy/docker-ubuntu2204-ansible:latest
     pre_build_image: true
     privileged: true
@@ -16,8 +16,18 @@ platforms:
     cgroupns_mode: host
 provisioner:
   name: ansible
+  playbooks:
+    create: ../default/create.yml
+    destroy: ../default/destroy.yml
   env:
     ANSIBLE_PIPELINING: "true"
     ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/.."
+  inventory:
+    host_vars:
+      nginx-proxy-vsite:
+        appliance_slug: tasty-12
+        domain: tasty-12.example.com
+        app_port: 3000
+        certbot_enabled: false
 verifier:
   name: ansible

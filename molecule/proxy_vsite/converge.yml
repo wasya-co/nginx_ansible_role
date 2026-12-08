@@ -3,6 +3,11 @@
   hosts: molecule
   gather_facts: true
   tasks:
+    - name: Include nginx common_setup
+      ansible.builtin.include_role:
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"
+        tasks_from: common_setup
+
     - name: Include nginx proxy_vsite
       ansible.builtin.include_role:
         name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"

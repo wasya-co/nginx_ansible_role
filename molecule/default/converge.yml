@@ -1,0 +1,15 @@
+---
+- name: a-name
+  hosts: all
+  tasks:
+    - include_role:
+        name: roles/nginx
+        tasks_from: common_setup
+
+    ## trash:
+    # - include_role:
+    #     name: roles/wasyaco
+    #     tasks_from: common_config
+    # - include_role:
+    #     name: roles/docker
+    #     tasks_from: main

@@ -3,6 +3,5 @@
   service: name=nginx state=restarted
 
 - name: reload daemon
-  # shell: systemctl daemon-reload
-  shell: nginx -s reload
-  notify: Restart nginx
+  shell: systemctl daemon-reload
+  notify: restart nginx

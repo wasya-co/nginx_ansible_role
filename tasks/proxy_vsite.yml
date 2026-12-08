@@ -14,7 +14,8 @@
       }}
     dest: "/etc/nginx/sites-available/{{ appliance_slug }}"
     mode: u=rw,g=r,o=r
-  notify: restart nginx
+  ## does not restart b/c nginx is not a service, its standalone
+  # notify: restart nginx
 
 
 - name: nginx virtual site enable
@@ -22,12 +23,12 @@
     src: /etc/nginx/sites-available/{{ appliance_slug }}
     dest: /etc/nginx/sites-enabled/{{ appliance_slug }}
     state: link
-  # notify: reload daemon
-  notify: restart nginx
+  ## does not restart b/c nginx is not a service, its standalone
+  # notify: restart nginx
 
 - name: certbot
   ansible.builtin.shell:
-    cmd: certbot run -d {{ origin }} --nginx -n --expand --agree-tos --email poxlovi@gmail.com
+    cmd: certbot run -d {{ domain }} --nginx -n --expand --agree-tos --email poxlovi@gmail.com
 
 
 
